@@ -170,55 +170,79 @@
             </div>
         </section>
 
-        <!-- TELA 2: CAMADAS TCP/IP -->
+        <!-- TELA 2: CAMADAS TCP/IP (AJUSTADA COM TEXTO RESUMIDO + EXEMPLO DO ENVELOPE) -->
         <section id="screen-layers" class="hidden glass-panel p-6 md:p-10 rounded-3xl max-w-4xl mx-auto w-full shadow-2xl space-y-8 my-auto border-t-8 border-indigo-500">
             <div class="text-center space-y-2">
                 <span class="bg-indigo-500/20 text-indigo-300 text-sm font-black px-4 py-1.5 rounded-full border border-indigo-500/40 uppercase tracking-wider">
                     <i class="fa-solid fa-layer-group mr-2"></i>Etapa 1 • Revisão das Camadas
                 </span>
                 <h2 class="text-3xl md:text-4xl font-black text-white">Arquitetura TCP/IP e Conceito de Pilha</h2>
-                <p class="text-slate-300 text-base md:text-lg font-semibold">Clique nas camadas coloridas abaixo para revisar o assunto antes de iniciar o desafio!</p>
+                <p class="text-slate-300 text-base md:text-lg font-semibold">Clique nas camadas coloridas abaixo para entender como cada uma prepara os dados para viajar na rede!</p>
             </div>
 
-            <!-- BLOCO VISUAL 3D DAS 4 CAMADAS -->
+            <!-- BLOCO VISUAL DAS 4 CAMADAS -->
             <div class="space-y-3 max-w-3xl mx-auto">
+                <!-- CAMADA 1 -->
                 <div onclick="toggleLayerInfo('app')" class="layer-block bg-red-600 hover:bg-red-500 border-2 border-red-400 p-5 rounded-2xl text-white shadow-xl">
                     <div class="flex justify-between items-center">
                         <span class="text-2xl md:text-3xl font-black">1. Aplicação</span>
                         <span class="text-sm md:text-base font-bold bg-black/30 px-3 py-1 rounded-lg">HTTP, WhatsApp, DNS</span>
                     </div>
-                    <div id="info-app" class="hidden mt-3 pt-3 border-t border-white/30 text-base md:text-xl font-bold bg-black/20 p-4 rounded-xl leading-relaxed">
-                        📌 <strong>Função no Jogo:</strong> É onde tudo começa! Cria a mensagem original e faz a primeira operação <strong>PUSH (Empilhar)</strong> no envio dos dados.
+                    <div id="info-app" class="hidden mt-3 pt-3 border-t border-white/30 bg-black/25 p-4 rounded-xl space-y-2 leading-relaxed">
+                        <p class="text-base md:text-lg font-bold">
+                            É a camada mais próxima do usuário, onde as mensagens e requisições são criadas nos aplicativos.
+                        </p>
+                        <p class="text-sm md:text-base font-semibold text-amber-200 bg-black/30 p-3 rounded-lg border-l-4 border-amber-300">
+                            ✉️ <strong>Exemplo:</strong> Os dados começam aqui! Quando você digita um "Oi" no WhatsApp, o <strong>primeiro envelope</strong> é criado nesta camada.
+                        </p>
                     </div>
                 </div>
 
+                <!-- CAMADA 2 -->
                 <div onclick="toggleLayerInfo('trans')" class="layer-block bg-cyan-400 hover:bg-cyan-300 border-2 border-cyan-200 p-5 rounded-2xl text-slate-900 shadow-xl">
                     <div class="flex justify-between items-center">
                         <span class="text-2xl md:text-3xl font-black">2. Transporte</span>
                         <span class="text-sm md:text-base font-black bg-white/40 px-3 py-1 rounded-lg">TCP e UDP</span>
                     </div>
-                    <div id="info-trans" class="hidden mt-3 pt-3 border-t border-slate-900/30 text-base md:text-xl font-bold bg-white/30 p-4 rounded-xl leading-relaxed text-slate-950">
-                        📌 <strong>Função no Jogo:</strong> Divide as mensagens longas e adiciona as <strong>Portas de Comunicação</strong> para identificar o programa correto.
+                    <div id="info-trans" class="hidden mt-3 pt-3 border-t border-slate-900/30 bg-white/40 p-4 rounded-xl space-y-2 leading-relaxed text-slate-950">
+                        <p class="text-base md:text-lg font-bold">
+                            Divide mensagens grandes em partes menores, garante a entrega e identifica qual aplicativo vai receber o dado usando portas.
+                        </p>
+                        <p class="text-sm md:text-base font-bold text-slate-900 bg-white/60 p-3 rounded-lg border-l-4 border-slate-900">
+                            ✉️ <strong>Exemplo:</strong> O dado da Aplicação é colocado dentro de um <strong>segundo envelope</strong>, que recebe a etiqueta com as portas de origem e destino.
+                        </p>
                     </div>
                 </div>
 
+                <!-- CAMADA 3 -->
                 <div onclick="toggleLayerInfo('net')" class="layer-block bg-lime-500 hover:bg-lime-400 border-2 border-lime-300 p-5 rounded-2xl text-slate-950 shadow-xl">
                     <div class="flex justify-between items-center">
                         <span class="text-2xl md:text-3xl font-black">3. Internet</span>
                         <span class="text-sm md:text-base font-black bg-black/20 px-3 py-1 rounded-lg text-white">IP (Endereçamento)</span>
                     </div>
-                    <div id="info-net" class="hidden mt-3 pt-3 border-t border-black/30 text-base md:text-xl font-bold bg-black/20 p-4 rounded-xl leading-relaxed text-white">
-                        📌 <strong>Função no Jogo:</strong> Responsável pelo roteamento! Adiciona o <strong>Endereço IP</strong> de origem e destino no pacote de dados.
+                    <div id="info-net" class="hidden mt-3 pt-3 border-t border-black/30 bg-black/20 p-4 rounded-xl space-y-2 leading-relaxed text-white">
+                        <p class="text-base md:text-lg font-bold">
+                            Define o endereço lógico (IP) dos dispositivos e escolhe a melhor rota pela internet até o destino.
+                        </p>
+                        <p class="text-sm md:text-base font-semibold text-amber-200 bg-black/30 p-3 rounded-lg border-l-4 border-amber-300">
+                            ✉️ <strong>Exemplo:</strong> O conjunto anterior ganha um <strong>terceiro envelope</strong> por cima, contendo o endereço IP de quem enviou e de quem vai receber.
+                        </p>
                     </div>
                 </div>
 
+                <!-- CAMADA 4 -->
                 <div onclick="toggleLayerInfo('link')" class="layer-block bg-yellow-400 hover:bg-yellow-300 border-2 border-yellow-200 p-5 rounded-2xl text-slate-950 shadow-xl">
                     <div class="flex justify-between items-center">
                         <span class="text-2xl md:text-3xl font-black">4. Acesso à Rede</span>
                         <span class="text-sm md:text-base font-black bg-black/20 px-3 py-1 rounded-lg">Ethernet, Frame Relay</span>
                     </div>
-                    <div id="info-link" class="hidden mt-3 pt-3 border-t border-black/30 text-base md:text-xl font-bold bg-black/20 p-4 rounded-xl leading-relaxed">
-                        📌 <strong>Função no Jogo:</strong> A última camada no envio e a <strong>primeira no recebimento</strong>! Transforma os pacotes em sinais físicos (cabo de rede ou Wi-Fi).
+                    <div id="info-link" class="hidden mt-3 pt-3 border-t border-black/30 bg-black/15 p-4 rounded-xl space-y-2 leading-relaxed text-slate-950">
+                        <p class="text-base md:text-lg font-bold">
+                            Converte os dados em sinais físicos (elétricos ou ondas de rádio) para viajarem pelos cabos de rede ou pelo Wi-Fi.
+                        </p>
+                        <p class="text-sm md:text-base font-bold text-slate-900 bg-white/60 p-3 rounded-lg border-l-4 border-slate-900">
+                            ✉️ <strong>Exemplo:</strong> Um <strong>quarto e último envelope</strong> envolve tudo por fora antes de a mensagem sair fisicamente do seu celular ou computador.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -229,7 +253,7 @@
             </button>
         </section>
 
-        <!-- TELA 3: CONCEITO DE PILHA (LIFO) E ANALOGIA DOS PRATOS -->
+        <!-- TELA 3: CONCEITO DE PILHA (LIFO) E ANALOGIA DOS PRATOS (AJUSTADA EM PORTUGUÊS E COM EXPLICAÇÃO DIDÁTICA) -->
         <section id="screen-stack" class="hidden glass-panel p-6 md:p-10 rounded-3xl max-w-4xl mx-auto w-full shadow-2xl space-y-8 my-auto border-t-8 border-pink-500">
             <div class="text-center space-y-2">
                 <span class="bg-pink-500/20 text-pink-300 text-sm font-black px-4 py-1.5 rounded-full border border-pink-500/40 uppercase tracking-wider">
@@ -241,12 +265,15 @@
 
             <div class="bg-slate-900/90 border-2 border-indigo-500/60 p-6 md:p-8 rounded-2xl space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-200 font-bold text-base md:text-lg">
-                    <!-- CARD 1: DIAGRAMA VISUAL DA PILHA DE PRATOS (LIFO) -->
+                    <!-- CARD 1: EXEMPLO DOS PRATOS EM PORTUGUÊS -->
                     <div class="bg-slate-800/90 p-6 rounded-2xl border border-indigo-500/40 space-y-4 shadow-lg flex flex-col justify-between">
-                        <div>
-                            <span class="text-indigo-400 block text-2xl font-black mb-2">🍽️ Exemplo dos Pratos:</span>
-                            <p class="text-slate-200 leading-relaxed font-semibold">
-                                O <strong>último prato colocado no topo</strong> é obrigatoriamente o <strong>primeiro a ser retirado</strong>. Regra <strong>LIFO (Last In, First Out)</strong>.
+                        <div class="space-y-3">
+                            <span class="text-indigo-400 block text-2xl font-black">🍽️ Exemplo dos Pratos:</span>
+                            <p class="text-slate-200 leading-relaxed font-semibold text-base">
+                                Imagine uma pilha de pratos limpos na cozinha: você coloca um prato em cima do outro. Para pegar um prato sem derrubar a pilha, o <strong>último prato colocado no topo</strong> é obrigatoriamente o <strong>primeiro a ser retirado</strong>.
+                            </p>
+                            <p class="text-amber-300 text-sm md:text-base font-extrabold bg-indigo-950/70 p-3 rounded-xl border border-indigo-500/40">
+                                📌 Na computação, isso é uma <strong>Pilha</strong> e segue a regra <strong>LIFO</strong>: <em>"Último a Entrar, Primeiro a Sair"</em>.
                             </p>
                         </div>
 
@@ -258,13 +285,13 @@
                             
                             <div class="w-full flex flex-col items-center gap-1 my-1">
                                 <div class="w-4/5 bg-rose-500 border border-rose-300 py-1.5 rounded-full text-center text-xs font-black text-white shadow-md animate-pulse">
-                                    🔴 Prato 3 (Último / Topo)
+                                    🔴 Prato 3 (Último a entrar / Topo)
                                 </div>
                                 <div class="w-4/5 bg-amber-500 border border-amber-300 py-1.5 rounded-full text-center text-xs font-black text-slate-950 shadow-md">
                                     🟡 Prato 2 (Meio)
                                 </div>
                                 <div class="w-4/5 bg-indigo-600 border border-indigo-300 py-1.5 rounded-full text-center text-xs font-black text-white shadow-md">
-                                    🔵 Prato 1 (Primeiro / Base)
+                                    🔵 Prato 1 (Primeiro a entrar / Base)
                                 </div>
                             </div>
 
@@ -274,38 +301,45 @@
                         </div>
                     </div>
 
-                    <!-- CARD 2: DIAGRAMA VISUAL DO ENCAPSULAMENTO TCP/IP -->
+                    <!-- CARD 2: ANALOGIA COM O TCP/IP EXPLICADA PASSO A PASSO -->
                     <div class="bg-slate-800/90 p-6 rounded-2xl border border-emerald-500/40 space-y-4 shadow-lg flex flex-col justify-between">
-                        <div>
-                            <span class="text-emerald-400 block text-2xl font-black mb-2">🌐 Analogia com o TCP/IP:</span>
-                            <p class="text-slate-200 leading-relaxed font-semibold">
-                                • <strong>PUSH (Empilhar):</strong> No envio, adicione o envelope no topo.<br>
-                                • <strong>POP (Desempilhar):</strong> No receptor, retire primeiro o envelope mais externo!
+                        <div class="space-y-3">
+                            <span class="text-emerald-400 block text-2xl font-black">🌐 Analogia com o TCP/IP:</span>
+                            <p class="text-slate-200 leading-relaxed font-semibold text-sm md:text-base">
+                                A rede TCP/IP funciona exatamente igual a essa pilha de pratos, usando duas operações técnicas que vão cair no jogo:
                             </p>
+                            <div class="space-y-2 text-sm md:text-base font-semibold text-slate-200 leading-relaxed">
+                                <p class="bg-slate-900/80 p-3 rounded-xl border-l-4 border-emerald-400">
+                                    • <strong class="text-emerald-300">PUSH (Empilhar):</strong> Quando você envia uma mensagem, cada camada vai colocando um "envelope" por cima do outro, da camada 1 (Aplicação) até a camada 4 (Acesso à Rede). A camada de Acesso à Rede é a <strong>última</strong> a ser empilhada.
+                                </p>
+                                <p class="bg-slate-900/80 p-3 rounded-xl border-l-4 border-rose-400">
+                                    • <strong class="text-rose-300">POP (Desempilhar):</strong> Quando essa mensagem chega ao computador de destino, ele precisa abrir esses envelopes na ordem inversa! Como o envelope da <strong>Camada de Acesso à Rede</strong> foi o último a entrar no envio, ele é obrigatoriamente o <strong>primeiro</strong> a ser retirado (POP) na recepção, até chegar de volta na Aplicação.
+                                </p>
+                            </div>
                         </div>
 
                         <!-- ILUSTRAÇÃO NATIVA DO ENCAPSULAMENTO TCP/IP -->
                         <div class="bg-slate-950/80 border-2 border-emerald-500/50 p-4 rounded-xl flex flex-col items-center justify-center gap-1.5 mt-2 shadow-inner">
                             <span class="text-xs uppercase font-extrabold text-emerald-400 tracking-wider">
-                                Flutuação de Envelopes na Rede
+                                Empilhamento de Envelopes na Rede
                             </span>
                             
                             <div class="w-full space-y-1 my-1 text-xs font-black">
                                 <div class="bg-red-600/90 border border-red-400 p-1.5 rounded-lg text-white flex justify-between items-center">
                                     <span>1. Aplicação</span>
-                                    <span class="bg-black/30 px-2 py-0.5 rounded text-[10px]">Dados da Mensagem</span>
+                                    <span class="bg-black/30 px-2 py-0.5 rounded text-[10px]">1º Envelope (Dados)</span>
                                 </div>
                                 <div class="bg-cyan-500/90 border border-cyan-300 p-1.5 rounded-lg text-slate-950 flex justify-between items-center">
                                     <span>2. Transporte</span>
-                                    <span class="bg-white/40 px-2 py-0.5 rounded text-[10px]">+ Portas Origem/Destino</span>
+                                    <span class="bg-white/40 px-2 py-0.5 rounded text-[10px]">2º Envelope (+ Portas)</span>
                                 </div>
                                 <div class="bg-lime-500/90 border border-lime-300 p-1.5 rounded-lg text-slate-950 flex justify-between items-center">
                                     <span>3. Internet</span>
-                                    <span class="bg-black/20 px-2 py-0.5 rounded text-[10px] text-white">+ Endereço IP</span>
+                                    <span class="bg-black/20 px-2 py-0.5 rounded text-[10px] text-white">3º Envelope (+ Endereço IP)</span>
                                 </div>
                                 <div class="bg-yellow-400/90 border border-yellow-200 p-1.5 rounded-lg text-slate-950 flex justify-between items-center">
                                     <span>4. Acesso à Rede</span>
-                                    <span class="bg-black/20 px-2 py-0.5 rounded text-[10px]">+ Quadro Ethernet</span>
+                                    <span class="bg-black/20 px-2 py-0.5 rounded text-[10px]">4º Envelope (+ Quadro)</span>
                                 </div>
                             </div>
 
